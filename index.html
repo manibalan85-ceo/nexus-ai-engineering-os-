@@ -1,1 +1,1036 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="NEXUS AI — An AI-powered invention and engineering platform. Imagine it. Describe it. Engineer it.">
+<title>NEXUS AI — Invention Engineering OS</title>
 
+<style>
+:root {
+  --bg: #080b16;
+  --panel: #101629;
+  --panel2: #151e34;
+  --border: #25324c;
+  --text: #f2f5ff;
+  --muted: #8b9ab7;
+  --cyan: #37d9ff;
+  --purple: #a78bfa;
+  --green: #48e0a4;
+  --orange: #ffb86b;
+  --red: #ff7185;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 70% 0%, #17254b 0%, transparent 38%),
+    var(--bg);
+}
+
+button, textarea, input { font: inherit; }
+
+button { cursor: pointer; }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: rgba(10,15,29,.97);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  overflow-y: auto;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.brand span { color: var(--cyan); }
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.nav-label {
+  margin: 32px 10px 12px;
+  color: #61718e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nav-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #aab7d1;
+  border-radius: 10px;
+  text-align: left;
+  margin: 4px 0;
+  transition: .2s;
+}
+
+.nav-item:hover, .nav-item.active {
+  background: #16243d;
+  border-color: #284465;
+  color: var(--cyan);
+}
+
+.sidebar-bottom {
+  margin-top: 35px;
+  padding: 15px;
+  background: #111a2d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.sidebar-bottom small { color: var(--muted); }
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  min-width: 0;
+}
+
+.topbar {
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,11,22,.8);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  backdrop-filter: blur(14px);
+}
+
+.status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+.top-right {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.avatar {
+  background: linear-gradient(135deg, #37d9ff, #a78bfa);
+  color: #07101d;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.content {
+  max-width: 1500px;
+  padding: 32px;
+  margin: auto;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 0 0 12px;
+  letter-spacing: -1.5px;
+}
+
+h2 { font-size: 22px; margin: 0 0 15px; }
+
+h3 { font-size: 15px; margin: 0 0 10px; }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.card {
+  background: linear-gradient(145deg, #121b30, #0d1425);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.metric {
+  font-size: 29px;
+  font-weight: 900;
+  margin: 10px 0 5px;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metric-icon { font-size: 22px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 35px 0 16px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.command {
+  background: linear-gradient(145deg, #142441, #11162c);
+  border: 1px solid #315276;
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 28px;
+}
+
+.command textarea {
+  width: 100%;
+  min-height: 125px;
+  padding: 17px;
+  border-radius: 12px;
+  resize: vertical;
+  border: 1px solid #344969;
+  background: #090f1e;
+  color: white;
+  outline: none;
+  line-height: 1.6;
+}
+
+.command textarea:focus, input:focus {
+  border-color: var(--cyan);
+}
+
+.command-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.btn {
+  background: linear-gradient(90deg, #22c8ef, #8878f5);
+  color: #07101d;
+  font-weight: 900;
+  padding: 12px 19px;
+  border: 0;
+  border-radius: 9px;
+}
+
+.btn:hover { filter: brightness(1.13); }
+
+.btn-secondary {
+  background: #18253e;
+  border: 1px solid #344969;
+  color: #dceaff;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sample {
+  background: #192a44;
+  color: #a9dfff;
+  border: 1px solid #304e70;
+  border-radius: 30px;
+  padding: 7px 11px;
+  font-size: 11px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.project:last-child { border: 0; }
+
+.project-name { font-weight: 700; }
+
+.project-meta {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 9px;
+  background: #193d3a;
+  color: var(--green);
+  font-size: 10px;
+  border-radius: 30px;
+}
+
+.tag.blue { background: #182d4a; color: var(--cyan); }
+.tag.purple { background: #2d2348; color: var(--purple); }
+.tag.orange { background: #49331f; color: var(--orange); }
+
+.progress {
+  height: 6px;
+  background: #202b41;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  border-radius: 10px;
+}
+
+.department {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+.department:last-child { border: 0; }
+
+.department strong { color: var(--cyan); }
+
+.agent-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+
+.agent {
+  padding: 15px;
+  background: #111d32;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.agent-icon { font-size: 22px; margin-bottom: 9px; }
+
+.agent small { color: var(--muted); }
+
+.activity {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: #b4c3dc;
+}
+
+.activity:last-child { border: 0; }
+
+.activity span {
+  display: block;
+  color: #627895;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  background: #0b1323;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0 15px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 20;
+  background: #162e36;
+  border: 1px solid #2a8e83;
+  padding: 14px 20px;
+  border-radius: 10px;
+  color: white;
+  display: none;
+  max-width: 350px;
+  box-shadow: 0 10px 35px #0008;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #61718e;
+  font-size: 11px;
+}
+
+@media(max-width:1050px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .two-col { grid-template-columns: 1fr; }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    width: 65px;
+    padding: 18px 8px;
+  }
+  .brand { font-size: 12px; }
+  .brand-sub, .nav-label, .nav-text, .sidebar-bottom { display: none; }
+  .nav-item { justify-content: center; padding: 13px 5px; font-size: 18px; }
+  .main { margin-left: 65px; width: calc(100% - 65px); }
+  .topbar { padding: 0 15px; }
+  .content { padding: 20px 14px; }
+  .grid { gap: 10px; }
+  .card { padding: 14px; }
+  .metric { font-size: 23px; }
+  .agent-list { grid-template-columns: 1fr; }
+  .command { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">NEXUS<span>AI</span></div>
+  <div class="brand-sub">INVENTION ENGINEERING OS</div>
+
+  <div class="nav-label">WORKSPACE</div>
+
+  <button class="nav-item active" data-page="dashboard"><span>◈</span><span class="nav-text">Command Center</span></button>
+  <button class="nav-item" data-page="projects"><span>▣</span><span class="nav-text">My Projects</span></button>
+  <button class="nav-item" data-page="workforce"><span>⌘</span><span class="nav-text">AI Workforce</span></button>
+  <button class="nav-item" data-page="design"><span>◇</span><span class="nav-text">Design Studio</span></button>
+  <button class="nav-item" data-page="software"><span>⌨</span><span class="nav-text">Code Lab</span></button>
+  <button class="nav-item" data-page="simulation"><span>◎</span><span class="nav-text">Simulation Lab</span></button>
+  <button class="nav-item" data-page="manufacturing"><span>⚙</span><span class="nav-text">Manufacturing</span></button>
+
+  <div class="nav-label">SYSTEM</div>
+  <button class="nav-item" data-page="architecture"><span>⌬</span><span class="nav-text">Architecture</span></button>
+  <button class="nav-item" data-page="settings"><span>⚙</span><span class="nav-text">Settings</span></button>
+
+  <div class="sidebar-bottom">
+    <div style="color:var(--cyan);font-weight:800;font-size:12px;">NEXUS CORE</div>
+    <p style="font-size:11px;line-height:1.6;color:#a8b7d0;">Prototype interface. Connect an AI backend to enable real agent execution.</p>
+    <small>Version 1.0 · Prototype</small>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div class="status"><span class="dot"></span> SYSTEM INTERFACE READY</div>
+  <div class="top-right">
+    <span style="font-size:12px;color:var(--muted)">ENGINEERING OS</span>
+    <div class="avatar">N</div>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+  <div class="eyebrow">NEXT GENERATION ENGINEERING PLATFORM</div>
+  <h1>Imagine Beyond <span class="gradient">Limits.</span></h1>
+  <p class="subtitle">Describe your invention. NEXUS AI is designed to coordinate specialized engineering teams to help turn your ideas into hardware, software, robotics, and futuristic technologies.</p>
+
+  <div class="command">
+    <div class="eyebrow">✦ INVENTION COMMAND CENTER</div>
+    <h2>What do you want to create?</h2>
+    <p class="subtitle" style="font-size:12px;">Describe your idea in natural language. This prototype records your project request locally; AI execution requires a connected backend.</p>
+    <textarea id="ideaInput" placeholder="Example: Design a powerful AI GPU with advanced memory architecture, efficient cooling, and optimized software drivers..."></textarea>
+    <div class="command-footer">
+      <span style="color:var(--muted);font-size:11px;">Hardware + Software + AI Engineering</span>
+      <button class="btn" id="createBtn">✦ CREATE PROJECT →</button>
+    </div>
+    <div class="samples">
+      <button class="sample" data-idea="Design a next-generation AI GPU">⚡ AI GPU</button>
+      <button class="sample" data-idea="Create an autonomous humanoid robot">🤖 Humanoid Robot</button>
+      <button class="sample" data-idea="Build a futuristic smart computer">💻 Smart Computer</button>
+      <button class="sample" data-idea="Design an intelligent home automation system">🏠 Smart System</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="metric-icon">🧠</div>
+      <div class="metric">2,000</div>
+      <div class="metric-label">Planned AI Agents</div>
+    </div>
+    <div class="card">
+      <div class="metric-icon">🏗️</div>
+      <div class="metric" id="projectCount">0</div>
+      <div class="metric-label">Your Projects</div>
+    </div>
+    <div class="card">
+      <div class="metric-icon">⚙️</div>
+      <div class="metric">20</div>
+      <div class="metric-label">Engineering Departments</div>
+    </div>
+    <div class="card">
+      <div class="metric-icon">🌐</div>
+      <div class="metric">∞</div>
+      <div class="metric-label">Ideas to Explore</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="section-heading">
+        <h2>Recent Projects</h2>
+        <button class="btn-secondary" data-goto="projects">View All →</button>
+      </div>
+      <div id="recentProjects"><div class="empty">Your inventions will appear here.</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Engineering Activity</h2>
+      <div id="activityFeed">
+        <div class="activity">NEXUS AI interface initialized<span>System event · Prototype</span></div>
+        <div class="activity">2,000-agent architecture loaded<span>Architecture configuration</span></div>
+        <div class="activity">Engineering workspace ready<span>Waiting for your first project</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="page" id="projects">
+  <div class="eyebrow">YOUR INVENTION PORTFOLIO</div>
+  <h1>My <span class="gradient">Projects</span></h1>
+  <p class="subtitle">Manage your invention ideas and engineering project records.</p>
+  <div class="card" style="margin-top:25px;">
+    <div class="section-heading">
+      <h2>All Projects</h2>
+      <button class="btn" data-goto="dashboard">+ New Project</button>
+    </div>
+    <div id="allProjects"><div class="empty">No projects yet. Start by describing an invention in the Command Center.</div></div>
+  </div>
+</section>
+
+<!-- WORKFORCE -->
+
+<section class="page" id="workforce">
+  <div class="eyebrow">MULTI-AGENT ENGINEERING SYSTEM</div>
+  <h1>AI <span class="gradient">Workforce</span></h1>
+  <p class="subtitle">A planned architecture of 2,000 specialized AI agents organized into 20 engineering departments.</p>
+
+  <div class="grid">
+    <div class="card"><div class="metric">2,000</div><div class="metric-label">Planned Agent Capacity</div></div>
+    <div class="card"><div class="metric">20</div><div class="metric-label">Departments</div></div>
+    <div class="card"><div class="metric">∞</div><div class="metric-label">Potential Workflows</div></div>
+    <div class="card"><div class="metric">01</div><div class="metric-label">Central Orchestrator Concept</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Department Allocation</h2>
+    <p class="subtitle" style="font-size:12px;">Planned agent allocation, not currently deployed live agents.</p>
+    <div id="departments"></div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+
+<section class="page" id="design">
+  <div class="eyebrow">HARDWARE ENGINEERING</div>
+  <h1>Design <span class="gradient">Studio</span></h1>
+  <p class="subtitle">A workspace for planning hardware, electronic systems, processors, robotics, and physical inventions.</p>
+
+  <div class="grid">
+    <div class="card"><div class="metric-icon">🖥️</div><h3>GPU & CPU Design</h3><p class="subtitle" style="font-size:12px;">Processor architecture, memory systems, performance concepts.</p></div>
+    <div class="card"><div class="metric-icon">🔌</div><h3>Electronics</h3><p class="subtitle" style="font-size:12px;">Circuit concepts, components, PCB and electrical design.</p></div>
+    <div class="card"><div class="metric-icon">🤖</div><h3>Robotics</h3><p class="subtitle" style="font-size:12px;">Robotic systems, sensors, movement, and control.</p></div>
+    <div class="card"><div class="metric-icon">⚙️</div><h3>Mechanical Systems</h3><p class="subtitle" style="font-size:12px;">Mechanical structures, materials, and CAD workflows.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Start a Hardware Design</h2>
+    <textarea class="input" id="hardwareInput" rows="4" placeholder="Describe the hardware you want to design..."></textarea>
+    <button class="btn" id="hardwareBtn">Create Design Project →</button>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+
+<section class="page" id="software">
+  <div class="eyebrow">SOFTWARE ENGINEERING</div>
+  <h1>Code <span class="gradient">Lab</span></h1>
+  <p class="subtitle">Plan software systems, review code, compare implementations, and organize development tasks.</p>
+
+  <div class="grid">
+    <div class="card"><div class="metric-icon">⌨️</div><h3>Code Generation</h3><p class="subtitle" style="font-size:12px;">Generate software from structured engineering requirements.</p></div>
+    <div class="card"><div class="metric-icon">🔍</div><h3>Code Review</h3><p class="subtitle" style="font-size:12px;">Inspect quality, maintainability, and correctness.</p></div>
+    <div class="card"><div class="metric-icon">⚖️</div><h3>Code Comparison</h3><p class="subtitle" style="font-size:12px;">Compare different implementations and approaches.</p></div>
+    <div class="card"><div class="metric-icon">🛡️</div><h3>Security Analysis</h3><p class="subtitle" style="font-size:12px;">Plan security reviews and vulnerability checks.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Software Project Request</h2>
+    <textarea class="input" id="softwareInput" rows="4" placeholder="Describe the software you want to build..."></textarea>
+    <button class="btn" id="softwareBtn">Create Software Project →</button>
+  </div>
+</section>
+
+<!-- SIMULATION -->
+
+<section class="page" id="simulation">
+  <div class="eyebrow">ENGINEERING VALIDATION</div>
+  <h1>Simulation <span class="gradient">Lab</span></h1>
+  <p class="subtitle">Organize simulation plans for engineering designs. Real simulations require connected simulation engines and validated models.</p>
+
+  <div class="grid">
+    <div class="card"><div class="metric-icon">🌡️</div><h3>Thermal Analysis</h3><p class="subtitle" style="font-size:12px;">Plan thermal and cooling evaluations.</p></div>
+    <div class="card"><div class="metric-icon">⚡</div><h3>Power Analysis</h3><p class="subtitle" style="font-size:12px;">Evaluate electrical and energy requirements.</p></div>
+    <div class="card"><div class="metric-icon">🦾</div><h3>Robotics Simulation</h3><p class="subtitle" style="font-size:12px;">Plan movement and control testing.</p></div>
+    <div class="card"><div class="metric-icon">📊</div><h3>Performance Modeling</h3><p class="subtitle" style="font-size:12px;">Explore performance assumptions and trade-offs.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Simulation Request</h2>
+    <textarea class="input" id="simulationInput" rows="4" placeholder="Describe the system and what you want to simulate..."></textarea>
+    <button class="btn" id="simulationBtn">Create Simulation Request →</button>
+  </div>
+</section>
+
+<!-- MANUFACTURING -->
+
+<section class="page" id="manufacturing">
+  <div class="eyebrow">PRODUCTION ENGINEERING</div>
+  <h1>Manufacturing <span class="gradient">Center</span></h1>
+  <p class="subtitle">Plan components, materials, production processes, and prototype requirements.</p>
+
+  <div class="grid">
+    <div class="card"><div class="metric-icon">📦</div><h3>Bill of Materials</h3><p class="subtitle" style="font-size:12px;">Organize required components and materials.</p></div>
+    <div class="card"><div class="metric-icon">🏭</div><h3>Production Planning</h3><p class="subtitle" style="font-size:12px;">Plan production workflows and requirements.</p></div>
+    <div class="card"><div class="metric-icon">🧪</div><h3>Material Research</h3><p class="subtitle" style="font-size:12px;">Explore material properties and constraints.</p></div>
+    <div class="card"><div class="metric-icon">🔧</div><h3>Prototype Planning</h3><p class="subtitle" style="font-size:12px;">Organize prototype stages and validation.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Manufacturing Request</h2>
+    <textarea class="input" id="manufacturingInput" rows="4" placeholder="Describe your product and manufacturing requirements..."></textarea>
+    <button class="btn" id="manufacturingBtn">Create Manufacturing Request →</button>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section class="page" id="architecture">
+  <div class="eyebrow">SYSTEM BLUEPRINT</div>
+  <h1>System <span class="gradient">Architecture</span></h1>
+  <p class="subtitle">The proposed NEXUS AI engineering architecture.</p>
+
+  <div class="card">
+    <h2>Core Workflow</h2>
+    <div style="display:grid;gap:10px;margin-top:20px;">
+      <div class="agent">① USER IDEA — Natural-language invention request</div>
+      <div class="agent">② REQUIREMENT ANALYSIS — Understand the objective and constraints</div>
+      <div class="agent">③ AI ORCHESTRATOR — Divide the project into specialized tasks</div>
+      <div class="agent">④ ENGINEERING TEAMS — Hardware, software, AI, and robotics</div>
+      <div class="agent">⑤ VALIDATION — Review, testing, and simulation</div>
+      <div class="agent">⑥ INTEGRATION — Combine engineering outputs</div>
+      <div class="agent">⑦ DELIVERABLES — Organize the final project artifacts</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Architecture Principles</h2>
+    <ul style="color:#a9b8d1;line-height:2;font-size:13px;">
+      <li>Specialized agent responsibilities</li>
+      <li>Structured task communication</li>
+      <li>Shared project workspace</li>
+      <li>Independent review and validation</li>
+      <li>Secure and isolated execution</li>
+      <li>Human approval for critical decisions</li>
+      <li>Scalable, modular infrastructure</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+  <div class="eyebrow">PLATFORM CONFIGURATION</div>
+  <h1>System <span class="gradient">Settings</span></h1>
+  <div class="card" style="margin-top:25px;">
+    <h2>Platform Information</h2>
+    <p class="subtitle">NEXUS AI — Invention Engineering OS</p>
+    <div class="department"><span>Interface Version</span><strong>1.0</strong></div>
+    <div class="department"><span>Project Storage</span><strong>Browser Local Storage</strong></div>
+    <div class="department"><span>Planned Agent Workforce</span><strong>2,000</strong></div>
+    <div class="department"><span>Backend Connection</span><strong style="color:var(--orange)">Not Connected</strong></div>
+    <div class="department"><span>AI Execution</span><strong style="color:var(--orange)">Not Enabled</strong></div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Project Data</h2>
+    <p class="subtitle" style="font-size:12px;">Your project records are stored in this browser. Export a backup or clear local project data.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+      <button class="btn" id="exportBtn">Export Projects JSON</button>
+      <button class="btn-secondary" id="clearBtn">Clear All Projects</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  NEXUS AI © 2026 · IMAGINE BEYOND LIMITS. ENGINEER THE FUTURE.
+  <br><br>
+  Prototype interface — AI agents, simulations, and engineering integrations require backend services.
+</footer>
+
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const departments = [
+  ["System Architecture",100],
+  ["Research & Innovation",100],
+  ["Hardware Design",150],
+  ["Software Development",200],
+  ["AI & Machine Learning",120],
+  ["Robotics Engineering",120],
+  ["Electronics & Circuit Design",100],
+  ["GPU & Processor Engineering",100],
+  ["Simulation & Modeling",100],
+  ["Code Review & Quality Assurance",120],
+  ["Cybersecurity",80],
+  ["Testing & Validation",100],
+  ["Manufacturing Engineering",100],
+  ["Materials Research",70],
+  ["Project Planning",80],
+  ["Optimization",80],
+  ["Documentation",50],
+  ["Integration Engineering",50],
+  ["User Experience Design",40],
+  ["Coordination & Orchestration",40]
+];
+
+const STORAGE_KEY = "nexus_ai_projects_v1";
+
+function loadProjects() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+let projects = loadProjects();
+
+function saveProjects() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+  } catch {
+    showToast("Unable to save. Your browser storage may be full or disabled.");
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 3500);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function navigate(page) {
+  document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+
+  const target = document.getElementById(page);
+  if (target) target.classList.add("active");
+
+  const nav = document.querySelector('[data-page="' + page + '"]');
+  if (nav) nav.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.page));
+});
+
+document.querySelectorAll("[data-goto]").forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.goto));
+});
+
+document.querySelectorAll("[data-idea]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("ideaInput").value = button.dataset.idea;
+    document.getElementById("ideaInput").focus();
+  });
+});
+
+function addProject(title, type = "Invention") {
+  const cleanTitle = title.trim();
+
+  if (!cleanTitle) {
+    showToast("Please describe your invention first.");
+    return;
+  }
+
+  const project = {
+    id: "NX-" + Date.now(),
+    title: cleanTitle,
+    type,
+    status: "Idea Submitted",
+    createdAt: new Date().toISOString()
+  };
+
+  projects.unshift(project);
+  saveProjects();
+  renderProjects();
+  addActivity("New project created: " + cleanTitle);
+
+  showToast("Project saved! Connect an AI backend to begin real engineering tasks.");
+  return project;
+}
+
+document.getElementById("createBtn").addEventListener("click", () => {
+  const input = document.getElementById("ideaInput");
+  const project = addProject(input.value, "Invention");
+  if (project) {
+    input.value = "";
+    navigate("projects");
+  }
+});
+
+function bindRequestButton(buttonId, inputId, type) {
+  document.getElementById(buttonId).addEventListener("click", () => {
+    const input = document.getElementById(inputId);
+    const project = addProject(input.value, type);
+    if (project) {
+      input.value = "";
+      navigate("projects");
+    }
+  });
+}
+
+bindRequestButton("hardwareBtn","hardwareInput","Hardware Design");
+bindRequestButton("softwareBtn","softwareInput","Software Development");
+bindRequestButton("simulationBtn","simulationInput","Simulation");
+bindRequestButton("manufacturingBtn","manufacturingInput","Manufacturing");
+
+function addActivity(message) {
+  const feed = document.getElementById("activityFeed");
+  const item = document.createElement("div");
+  item.className = "activity";
+
+  const messageNode = document.createTextNode(message);
+  const time = document.createElement("span");
+  time.textContent = new Date().toLocaleString();
+
+  item.appendChild(messageNode);
+  item.appendChild(time);
+  feed.prepend(item);
+
+  while (feed.children.length > 8) {
+    feed.removeChild(feed.lastElementChild);
+  }
+}
+
+function renderProjects() {
+  const recent = document.getElementById("recentProjects");
+  const all = document.getElementById("allProjects");
+
+  document.getElementById("projectCount").textContent = projects.length;
+
+  if (!projects.length) {
+    recent.innerHTML = '<div class="empty">Your inventions will appear here.</div>';
+    all.innerHTML = '<div class="empty">No projects yet. Start by describing an invention in the Command Center.</div>';
+    return;
+  }
+
+  const createProjectCard = project => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "project";
+
+    const details = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "project-name";
+    name.textContent = project.title;
+
+    const meta = document.createElement("div");
+    meta.className = "project-meta";
+    meta.textContent = project.type + " · " + new Date(project.createdAt).toLocaleDateString();
+
+    details.append(name,meta);
+
+    const tag = document.createElement("span");
+    tag.className = "tag blue";
+    tag.textContent = project.status;
+
+    wrapper.append(details,tag);
+    return wrapper;
+  };
+
+  recent.replaceChildren(...projects.slice(0,4).map(createProjectCard));
+  all.replaceChildren(...projects.map(createProjectCard));
+}
+
+function renderDepartments() {
+  const container = document.getElementById("departments");
+
+  departments.forEach(([name,count]) => {
+    const row = document.createElement("div");
+    row.className = "department";
+
+    const info = document.createElement("div");
+    info.style.flex = "1";
+
+    const label = document.createElement("div");
+    label.textContent = name;
+    label.style.fontSize = "13px";
+
+    const bar = document.createElement("div");
+    bar.className = "progress";
+
+    const fill = document.createElement("span");
+    fill.style.width = (count / 200) * 100 + "%";
+    bar.appendChild(fill);
+
+    info.append(label,bar);
+
+    const number = document.createElement("strong");
+    number.textContent = count + " agents";
+
+    row.append(info,number);
+    container.appendChild(row);
+  });
+}
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(projects,null,2)], {
+    type:"application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "nexus-ai-projects.json";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  showToast("Project backup exported.");
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (!confirm("Are you sure you want to delete all locally stored projects? This cannot be undone.")) return;
+
+  projects = [];
+  saveProjects();
+  renderProjects();
+  showToast("Local project records cleared.");
+});
+
+renderDepartments();
+renderProjects();
+</script>
+
+</body>
+</html>
+```
